@@ -1,0 +1,55 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# Environment variables
+.env
+
+# SQLite backup (if still present)
+*.db
+
+# Docker artifacts
+*.tar
+*.log
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Bytecode and compiled files
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Flask instance folder
+instance/
+
+# Cache and temp
+*.bak
+*.swp
+*.tmp
+*.cache
+
+# Node modules (if ever used)
+node_modules/
+
+# Coverage and testing
+htmlcov/
+.coverage
+.tox/
+.pytest_cache/
+
+# Misc
+*.orig
+*.lock
