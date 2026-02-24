@@ -2,6 +2,7 @@ from sqlalchemy import Integer, String, ForeignKey, Text, TIMESTAMP
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database import db
 from flask_login import UserMixin
+from datetime import datetime
 
 class Ritual(db.Model):
     __tablename__ = "rituals"
@@ -12,7 +13,7 @@ class Ritual(db.Model):
     begin_time: Mapped[str] = mapped_column(String(100), nullable=False)
     finish_time: Mapped[str] = mapped_column(String(100), nullable=False)
     comment: Mapped[str] = mapped_column(Text, nullable=False)
-    ritual_date: Mapped[str] = mapped_column(TIMESTAMP, nullable=True)
+    ritual_date: Mapped[datetime] = mapped_column(TIMESTAMP, nullable=True, default=datetime.utcnow)
 
     def __repr__(self):
         return f'<Ritual id={self.id}>'

@@ -1,27 +1,89 @@
-{% extends "base.html" %} {% block content %}
+{% extends "base.html" %} {% block title %}Login - DRT{% endblock %} {% block
+content %}
+<div class="row justify-content-center w-100">
+  <div class="col-md-5 col-lg-4">
+    <div class="drt-card p-4 shadow-lg">
+      <div class="text-center mb-4">
+        <!-- Added the specific class to target the white color -->
+        <h1
+          class="drt-card-header-title font-monospace uppercase tracking-widest mb-1"
+        >
+          Login
+        </h1>
 
-<div class="box">
-  <h1>Login</h1>
-  {% with messages = get_flashed_messages() %} {% if messages %}
-  <ul class="flashes">
-    {% for message in messages %}
-    <li style="color: red">{{ message }}</li>
-    {% endfor %}
-  </ul>
-  {% endif %} {% endwith %}
+        <!-- Changed small/text-muted to our custom subtitle class -->
+        <p
+          class="drt-card-subtitle font-monospace mb-0"
+          style="font-size: 0.7rem"
+        >
+          SYSTEM ENTRY PROTOCOL
+        </p>
 
-  <form action="{{ url_for('auth.login') }}" method="post">
-    <input type="text" name="email" placeholder="Email" required="required" />
-    <input
-      type="password"
-      name="password"
-      placeholder="Password"
-      required="required"
-    />
-    <button type="submit" class="btn btn-primary btn-block btn-large">
-      Let me in.
-    </button>
-  </form>
+        <hr
+          class="mt-3"
+          style="border-color: var(--drt-border-color); opacity: 0.5"
+        />
+      </div>
+
+      {% with messages = get_flashed_messages() %} {% if messages %}
+      <div
+        class="alert alert-danger py-2 border-0 bg-transparent text-center font-monospace"
+        style="font-size: 0.85rem"
+      >
+        {% for message in messages %}
+        <i class="fa fa-exclamation-triangle me-2"></i> {{ message }} {% endfor
+        %}
+      </div>
+      {% endif %} {% endwith %}
+
+      <form action="{{ url_for('auth.login') }}" method="post" class="mt-2">
+        <div class="mb-3">
+          <label
+            class="font-monospace uppercase text-light mb-2"
+            style="font-size: 0.75rem; letter-spacing: 1px"
+            >Identity (Email)</label
+          >
+          <input
+            type="email"
+            name="email"
+            class="form-control drt-input p-3"
+            placeholder="john_doe@gmail.com"
+            required
+          />
+        </div>
+
+        <div class="mb-4">
+          <label
+            class="font-monospace uppercase text-light mb-2"
+            style="font-size: 0.75rem; letter-spacing: 1px"
+            >Access Key</label
+          >
+          <input
+            type="password"
+            name="password"
+            class="form-control drt-input p-3"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+
+        <div class="d-grid gap-2">
+          <button
+            type="submit"
+            class="btn btn-primary-drt w-100 py-3 uppercase tracking-widest"
+          >
+            Initialize Session
+          </button>
+          <a
+            href="{{ url_for('auth.register') }}"
+            class="btn btn-link text-info mt-2 text-decoration-none font-monospace"
+            style="font-size: 0.8rem"
+          >
+            No account? Register identity
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
-
 {% endblock %}

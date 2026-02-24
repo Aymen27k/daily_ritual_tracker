@@ -1,18 +1,41 @@
-{% extends "base.html" %} {% block content %}
+{% extends 'base.html' %} {% block title %}Welcome - DRT{% endblock %} {% block
+content %}
 
-<div class="box">
-  <h1>Daily Ritual Tracker</h1>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="card drt-card shadow-lg">
+        <div class="card-header drt-card-header py-5 text-center">
+          <!-- Main landing title with the white theme -->
+          <h1 class="drt-card-header-title mb-1">Daily Ritual Tracker</h1>
+        </div>
 
-  <a
-    href="{{ url_for('auth.login') }}"
-    class="btn btn-primary btn-block btn-large"
-    >Login</a
-  >
-  <a
-    href="{{ url_for('auth.register') }}"
-    class="btn btn-secondary btn-block btn-large"
-    >Register</a
-  >
+        <div class="card-body p-5 text-center">
+          <div class="d-grid gap-3 col-lg-8 mx-auto">
+            <a
+              href="{{ url_for('auth.login') }}"
+              class="btn btn-primary-drt btn-lg py-3 uppercase tracking-widest"
+            >
+              Login to Identity
+            </a>
+            <a
+              href="{{ url_for('auth.register') }}"
+              class="btn btn-outline-secondary btn-lg py-3 uppercase tracking-widest"
+            >
+              Register New Session
+            </a>
+          </div>
+
+          <div class="mt-4">
+            <hr class="drt-card-divider" />
+            <small class="text-muted font-monospace" style="font-size: 0.7rem">
+              V2.1 ENCRYPTION ACTIVE
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 {% endblock %}
