@@ -36,6 +36,7 @@ def login():
         email = request.form.get("email").lower()
         print(email)
         password = request.form.get("password")
+        remember = True if request.form.get("remember") else False
 
         user = User.query.filter_by(email=email).first()
         if not user:
@@ -44,7 +45,7 @@ def login():
         elif not check_password_hash(user.password, password):
             flash("Password incorrect, please try again")
             return redirect(url_for("auth.login"))
-        login_user(user)
+        login_user(user, remember=remember)
         return redirect(url_for("user_hub"))
     return render_template("/login.html")
 
