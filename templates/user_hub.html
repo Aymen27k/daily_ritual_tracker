@@ -1,14 +1,43 @@
-{% extends 'base.html' %} {%block content%}
+{% extends 'base.html' %} {% block title %}User Hub - DRT{% endblock %} {% block
+content %}
 
-<div class="container text-center">
-  <h1 class="mb-4">Hello, {{current_user.name}}</h1>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="card drt-card shadow-lg">
+        <div class="card-header drt-card-header py-5 text-center">
+          <h1 class="drt-card-header-title mb-1">
+            Hello, {{current_user.name}}
+          </h1>
+          <p class="drt-card-subtitle">Command Center Active</p>
+        </div>
 
-  <a href="{{ url_for('add_ritual') }}" class="btn btn-primary btn-lg m-2"
-    >Add a Ritual</a
-  >
-  <a href="{{ url_for('view_rituals') }}" class="btn btn-secondary btn-lg m-2"
-    >View Rituals</a
-  >
+        <div class="card-body p-5 text-center">
+          <div class="d-grid gap-3 col-lg-8 mx-auto">
+            <a
+              href="{{ url_for('add_ritual') }}"
+              class="btn btn-primary-drt btn-lg py-3 uppercase tracking-widest"
+            >
+              Add New Ritual
+            </a>
+            <a
+              href="{{ url_for('view_rituals') }}"
+              class="btn btn-outline-secondary btn-lg py-3 uppercase tracking-widest"
+            >
+              View History
+            </a>
+          </div>
+
+          <div class="mt-4">
+            <hr class="drt-card-divider" />
+            <small class="text-muted font-monospace" style="font-size: 0.7rem">
+              SESSION STATUS: AUTHORIZED
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-{%endblock%}
+{% endblock %}
